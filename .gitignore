@@ -1,2 +1,9 @@
 # virtual environment
 .venv/
+
+# data
+data/
+*.xlsx
+*.csv
+*.json
+*.parquet
