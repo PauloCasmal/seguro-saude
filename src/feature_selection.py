@@ -15,6 +15,8 @@ OUT_DIR = Path("data/prepared")
 
 
 def main() -> None:
+    """Seleciona as features pela correlação e salva treino e teste
+    em data/prepared."""
     train = pd.read_parquet(IN_DIR / "train.parquet")
     test = pd.read_parquet(IN_DIR / "test.parquet")
 

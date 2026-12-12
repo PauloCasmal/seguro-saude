@@ -39,6 +39,7 @@ def clean(df: pd.DataFrame, drop_na: bool = False) -> pd.DataFrame:
 
 
 def main() -> None:
+    """Limpa treino e teste brutos e salva em data/interim."""
     OUT_DIR.mkdir(parents=True, exist_ok=True)
 
     # Treino: remove linhas com valores vazios
