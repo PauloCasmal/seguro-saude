@@ -1,0 +1,42 @@
+stages:
+  prepare:
+    cmd: python src/prepare.py
+    deps:
+      - src/prepare.py
+      - data/raw
+    outs:
+      - data/interim/train.parquet
+      - data/interim/test.parquet
+
+  featsel:
+    cmd: python src/feature_selection.py
+    deps:
+      - src/feature_selection.py
+      - data/interim/train.parquet
+      - data/interim/test.parquet
+    outs:
+      - data/prepared/train/train.parquet
+      - data/prepared/test/test.parquet
+
+  train:
+    cmd: python src/train.py
+    deps:
+      - src/train.py
+      - data/prepared/train/train.parquet
+    outs:
+      - models/model.joblib
+    metrics:
+      - models/cv_results.json
+
+  evaluate:
+    cmd: python src/evaluate.py
+    deps:
+      - src/evaluate.py
+      - src/plot_style.py
+      - models/model.joblib
+      - data/prepared/test/test.parquet
+    metrics:
+      - reports/metrics.json
+    plots:
+      - reports/plots
+    

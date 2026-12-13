@@ -1,0 +1,96 @@
+schema: '2.0'
+stages:
+  prepare:
+    cmd: python src/prepare.py
+    deps:
+    - path: data/raw
+      hash: md5
+      md5: 0065bbc70d8b7e791ed799721ac42467.dir
+      size: 150354
+      nfiles: 2
+    - path: src/prepare.py
+      hash: md5
+      md5: de9275591588336d65855c227193ce03
+      size: 1678
+    outs:
+    - path: data/interim/test.parquet
+      hash: md5
+      md5: 3be1bda0d874dc7b4c778091c19c079a
+      size: 15175
+    - path: data/interim/train.parquet
+      hash: md5
+      md5: d91a27e8c8a7fe35ad233b54577d1130
+      size: 32170
+  featsel:
+    cmd: python src/feature_selection.py
+    deps:
+    - path: data/interim/test.parquet
+      hash: md5
+      md5: 3be1bda0d874dc7b4c778091c19c079a
+      size: 15175
+    - path: data/interim/train.parquet
+      hash: md5
+      md5: d91a27e8c8a7fe35ad233b54577d1130
+      size: 32170
+    - path: src/feature_selection.py
+      hash: md5
+      md5: 484058adbad853df21107b8f98057399
+      size: 1545
+    outs:
+    - path: data/prepared/test/test.parquet
+      hash: md5
+      md5: 511589c212ff419e27355726a34bd902
+      size: 5610
+    - path: data/prepared/train/train.parquet
+      hash: md5
+      md5: 817765dbdc210625816d1e423d8d98ad
+      size: 19609
+  train:
+    cmd: python src/train.py
+    deps:
+    - path: data/prepared/train/train.parquet
+      hash: md5
+      md5: 817765dbdc210625816d1e423d8d98ad
+      size: 19609
+    - path: src/train.py
+      hash: md5
+      md5: 93b9ed51715429d8258e13e36f0d3e25
+      size: 3235
+    outs:
+    - path: models/cv_results.json
+      hash: md5
+      md5: 3ab399ea3b7fa43600bdacfc51a9d072
+      size: 841
+    - path: models/model.joblib
+      hash: md5
+      md5: a2804268c87a3c9539242b5b764dba61
+      size: 1718929
+  evaluate:
+    cmd: python src/evaluate.py
+    deps:
+    - path: data/prepared/test/test.parquet
+      hash: md5
+      md5: 511589c212ff419e27355726a34bd902
+      size: 5610
+    - path: models/model.joblib
+      hash: md5
+      md5: a2804268c87a3c9539242b5b764dba61
+      size: 1718929
+    - path: src/evaluate.py
+      hash: md5
+      md5: 7d3ef2bd48ad88ee555d98ef9034d83d
+      size: 3702
+    - path: src/plot_style.py
+      hash: md5
+      md5: 4446e8bb8929fb5f63799381c265b76a
+      size: 1394
+    outs:
+    - path: reports/metrics.json
+      hash: md5
+      md5: 62e406b8efc2e64026d49eadb4e1974f
+      size: 114
+    - path: reports/plots
+      hash: md5
+      md5: a1d0ded4e5c863d3f514b6021d5027c1.dir
+      size: 254983
+      nfiles: 4

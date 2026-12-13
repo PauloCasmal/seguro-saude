@@ -2,7 +2,8 @@
 .venv/
 
 # data
-data/
+data/*
+!data/*.dvc
 *.xlsx
 *.csv
 *.json
