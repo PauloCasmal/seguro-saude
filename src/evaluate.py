@@ -32,10 +32,10 @@ def main() -> None:
     model = joblib.load(PATH_MODEL)
     test = pd.read_parquet(PATH_TEST)
 
-    X_test = test.drop(columns=[TARGET])
+    x_test = test.drop(columns=[TARGET])
     y_test = test[TARGET]
 
-    y_pred = model.predict(X_test)
+    y_pred = model.predict(x_test)
     residuos = y_test - y_pred
 
     # Métricas
