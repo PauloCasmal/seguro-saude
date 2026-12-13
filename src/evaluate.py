@@ -15,6 +15,8 @@ from sklearn.metrics import (mean_absolute_error,
                              mean_squared_error,
                              r2_score)
 
+from scripts.plot_style import set_style, COLORS
+
 TARGET = "VALOR"
 PATH_MODEL = Path("models/model.joblib")
 PATH_TEST = Path("data/prepared/test/test.parquet")
@@ -25,6 +27,8 @@ PATH_PLOTS = Path("reports/plots")
 def main() -> None:
     """Avalia o modelo nos dados de teste e salva as métricas em
     reports/metrics.json e os gráficos de diagnóstico em reports/plots."""
+    set_style()
+
     model = joblib.load(PATH_MODEL)
     test = pd.read_parquet(PATH_TEST)
 
