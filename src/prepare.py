@@ -43,13 +43,13 @@ def main() -> None:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
 
     # Treino: remove linhas com valores vazios
-    df = pd.read_excel(RAW_PATH, sheet_name="Base de Dados")
+    df = pd.read_excel(RAW_PATH)
     antes = len(df)
     df = clean(df, drop_na=True)
     df.to_parquet(OUT_DIR / "train.parquet", index=False)
 
     # Teste: mesma limpeza, sem remover linhas
-    df_test = pd.read_excel(TEST_RAW_PATH, sheet_name="Base de Dados")
+    df_test = pd.read_excel(TEST_RAW_PATH)
     df_test = clean(df_test)
     df_test.to_parquet(OUT_DIR / "test.parquet", index=False)
 
