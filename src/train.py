@@ -3,7 +3,7 @@ Estágio `train`. Avalia por validação cruzada e escolhe o melhor entre:
     - Random Forest,
     - XGBoost e
     - Multilayer Perceptron.
-    
+
 O melhor (menor MAE de validação) é treinado com todo o treino e salvo.
 """
 import json
@@ -31,7 +31,7 @@ def main() -> None:
     todo o treino e salva o modelo e os resultados da CV em models/."""
     train = pd.read_parquet(PATH_TRAIN)
 
-    X = train.drop(columns=[TARGET])
+    x = train.drop(columns=[TARGET])
     y = train[TARGET]
 
     models = {
@@ -55,7 +55,7 @@ def main() -> None:
     results = {}
 
     for name, model in models.items():
-        scores = cross_validate(model, X, y, cv=cv,
+        scores = cross_validate(model, x, y, cv=cv,
                                 scoring={"mae": "neg_mean_absolute_error",
                                          "r2": "r2"},
                                 return_train_score=True)
@@ -79,7 +79,7 @@ def main() -> None:
     print(f"\nMelhor modelo: {best_name}")
 
     best_model = models[best_name]
-    best_model.fit(X, y)
+    best_model.fit(x, y)
 
     PATH_MODEL.parent.mkdir(exist_ok=True)
     joblib.dump(best_model, PATH_MODEL)
