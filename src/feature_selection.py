@@ -40,7 +40,9 @@ def main() -> None:
     print(corr.round(3).to_string())
     print(
         f"featsel: {len(features)} de {len(corr)} features "
-        f"(|corr| >= {THRESHOLD}) -> {OUT_DIR_TRAIN / 'train.parquet'} e {OUT_DIR_TEST / 'test.parquet'}"
+        f"(|corr| >= {THRESHOLD}) -> "
+        f"{OUT_DIR_TRAIN / 'train.parquet'} e "
+        f"{OUT_DIR_TEST / 'test.parquet'}"
     )
 
 

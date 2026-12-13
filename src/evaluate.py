@@ -15,7 +15,7 @@ from sklearn.metrics import (mean_absolute_error,
                              mean_squared_error,
                              r2_score)
 
-from scripts.plot_style import set_style, COLORS
+from plot_style import set_style
 
 TARGET = "VALOR"
 PATH_MODEL = Path("models/model.joblib")
