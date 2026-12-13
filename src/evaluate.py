@@ -56,7 +56,7 @@ def main() -> None:
     # Gráficos
     PATH_PLOTS.mkdir(parents=True, exist_ok=True)
 
-    # 1. Predito x real: quanto mais perto da diagonal, melhor
+    # 1. Predito x real
     fig, ax = plt.subplots()
 
     ax.scatter(y_test, y_pred, alpha=0.5)
@@ -70,7 +70,7 @@ def main() -> None:
                 bbox_inches="tight")
     plt.close(fig)
 
-    # 2. Resíduo x predito: deve ser uma nuvem aleatória em torno de zero
+    # 2. Resíduo x predito
     fig, ax = plt.subplots()
 
     ax.scatter(y_pred, residuos, alpha=0.5)
@@ -83,7 +83,7 @@ def main() -> None:
                 bbox_inches="tight")
     plt.close(fig)
 
-    # 3. Resíduo x IDADE por FUMANTE: mostra se o modelo captou as 3 faixas
+    # 3. Resíduo x IDADE por FUMANTE
     fig, ax = plt.subplots()
 
     for fumante, grupo in test.groupby("FUMANTE"):
@@ -97,6 +97,22 @@ def main() -> None:
     ax.legend()
 
     fig.savefig(PATH_PLOTS / "residuo_vs_idade.png", dpi=150,
+                bbox_inches="tight")
+    plt.close(fig)
+
+    # 4. Distribuição dos resíduos
+    fig, ax = plt.subplots()
+
+    ax.hist(residuos, bins=40, alpha=0.7)
+    ax.axvline(0, linestyle="--", color="gray", label="Zero")
+    ax.axvline(metrics["bias"], linestyle="-", color="black",
+               label=f"Viés = {metrics['bias']:.0f}")
+    ax.set_xlabel("Resíduo (real - predito)")
+    ax.set_ylabel("Frequência")
+    ax.set_title("Distribuição dos resíduos")
+    ax.legend()
+
+    fig.savefig(PATH_PLOTS / "residuos_hist.png", dpi=150,
                 bbox_inches="tight")
     plt.close(fig)
 
