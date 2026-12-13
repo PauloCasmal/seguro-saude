@@ -12,3 +12,11 @@ data/
 *.log
 __pycache__/
 *.pyc
+
+# artifacts
+models/
+reports/
+*.pkl
+*.jpg
+*.png
+*.svg
